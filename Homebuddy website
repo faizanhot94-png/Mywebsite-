@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeBuddy | Your Everyday Helping Partner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#18332b;background:#f7faf8;line-height:1.6}
+header{background:#fff;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0001}
+.logo{font-size:25px;font-weight:bold;color:#16845c}
+nav a{margin-left:20px;text-decoration:none;color:#18332b;font-weight:600}
+.hero{padding:75px 8%;background:linear-gradient(120deg,#e4f6ed,#f7faf8);text-align:center}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{font-size:18px;color:#53665e;margin-bottom:25px}
+.btn{display:inline-block;background:#16845c;color:white;padding:13px 25px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+section{padding:55px 8%;text-align:center}
+h2{font-size:30px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0000000c}
+.card h3{color:#16845c;margin-bottom:10px}
+.price{font-size:30px;font-weight:bold;margin:12px}
+form{max-width:550px;margin:auto;background:white;padding:25px;border-radius:14px;text-align:left}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccd8d1;border-radius:7px;font-size:15px}
+label{font-weight:bold}
+footer{background:#18332b;color:white;text-align:center;padding:25px}
+@media(max-width:600px){header{flex-direction:column;gap:10px}nav a{margin:0 7px;font-size:13px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🏡 HomeBuddy</div>
+<nav>
+<a href="#services">Services</a>
+<a href="#plans">Plans</a>
+<a href="#order">Place Order</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Your Everyday Helping Partner</h1>
+<p>Your daily shopping and essential needs, delivered to your doorstep.</p>
+<a class="btn" href="#order">Place Your Order</a>
+</div>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="cards">
+<div class="card"><h3>🛒 Grocery Shopping</h3><p>Daily ration and household essentials.</p></div>
+<div class="card"><h3>🥛 Daily Essentials</h3><p>Milk, yogurt, bread, eggs and more.</p></div>
+<div class="card"><h3>💊 Pharmacy Assistance</h3><p>Medicine shopping assistance.</p></div>
+<div class="card"><h3>🏠 Home Assistance</h3><p>Everyday small tasks and errands.</p></div>
+</div>
+</section>
+
+<section id="plans">
+<h2>Simple & Clear Pricing</h2>
+<div class="cards">
+<div class="card">
+<h3>Monthly Membership</h3>
+<div class="price">Rs. 3,500</div>
+<p>Per month</p>
+<p>Free delivery on orders.</p>
+</div>
+<div class="card">
+<h3>Without Membership</h3>
+<div class="price">Rs. 250</div>
+<p>Per order</p>
+<p>Same charge for one or multiple shops.</p>
+</div>
+</div>
+</section>
+
+<section id="order">
+<h2>Request HomeBuddy Service</h2>
+<form id="orderForm">
+<label>Customer Name</label>
+<input name="name" required placeholder="Enter your name">
+<label>Mobile Number</label>
+<input name="mobile" required placeholder="03XXXXXXXXX">
+<label>Building Name</label>
+<input name="building" required placeholder="Enter building name">
+<label>Block</label>
+<input name="block" required placeholder="Enter block">
+<label>Flat Number</label>
+<input name="flat" required placeholder="Enter flat number">
+<label>Shopping Details</label>
+<textarea name="items" required placeholder="What do you need?"></textarea>
+<label>Membership</label>
+<select name="membership">
+<option>Monthly Member - Rs. 3,500</option>
+<option>Non-Member - Rs. 250 per order</option>
+</select>
+<button class="btn" type="submit">Submit Request</button>
+</form>
+<p id="message"></p>
+</section>
+
+<footer>
+<p>HomeBuddy — Your Everyday Helping Partner</p>
+<p>© 2026 HomeBuddy. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+const data=Object.fromEntries(new FormData(this).entries());
+const orders=JSON.parse(localStorage.getItem("homebuddy_orders")||"[]");
+data.orderId="HB"+Date.now();
+orders.push(data);
+localStorage.setItem("homebuddy_orders",JSON.stringify(orders));
+document.getElementById("message").textContent="Your demo request has been saved. Order ID: "+data.orderId;
+this.reset();
+});
+</script>
+</body>
+</html>
